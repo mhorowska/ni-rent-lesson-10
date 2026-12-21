@@ -43,7 +43,7 @@ Highlights
 - Ready for automatic API documentation with ``pdoc``.
 
 Authors
-------
+-------
 Łukasz Kułacz - initial implementation, testing, documentation
-Michalina Horowska
+Michalina Horowska - uzupełnienie dokumentacji (opisy pól, argumentów, wartości zwracanych oraz przykładów użycia w docstringach)
 """

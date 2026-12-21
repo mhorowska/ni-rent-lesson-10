@@ -155,7 +155,7 @@ class Manager:
         ]
 
     def check_tenants_apartment_keys(self) -> bool:
-        """Check if all tenants have valid apartment keys that exist in the apartments data.
+        """Check if all tenants have valid apartment keys that exist in apartments data.
 
         Returns:
         -------
@@ -203,7 +203,7 @@ class Manager:
         year: int | None = None,
         month: int | None = None,
     ) -> float | None:
-        """Calculate the total costs for a given apartment, optionally filtered by year/month.
+        """Calculate total costs for given apartment, optionally filtered by year/month.
 
         Args:
         ----
@@ -266,7 +266,7 @@ class Manager:
         Returns:
         -------
         ApartmentSettlement | None
-            The apartment settlement instance, or None if the apartment key does not exist.
+            Apartment settlement instance, or None if apartment key does not exist.
 
         Raises:
         ------
@@ -303,7 +303,7 @@ class Manager:
     ) -> list[TenantSettlement] | None:
         """Create tenant settlements based on the apartment settlement.
 
-        This method distributes the apartment's total costs equally among all tenants
+        This method distributes apartment's total costs equally among all tenants
         residing in the apartment.
 
         Args:
@@ -314,7 +314,7 @@ class Manager:
         Returns:
         -------
         List[TenantSettlement] | None
-            List of tenant settlement instances, empty list if no tenants in apartment,
+            List of tenant settlement instances, empty list if no tenants,
             or None if the apartment does not exist.
 
         Raises:
@@ -357,9 +357,10 @@ class Manager:
         ]
 
     def get_debtors(self, apartment_key: str, year: int, month: int) -> list[str]:
-        """Get a list of tenant names (debtors) for a given apartment key, year, and month.
+        """Get a list of tenant names (debtors) for given apartment, year, and month.
 
-        A debtor is a tenant who has not paid the full amount due for the specified period.
+        A debtor is a tenant who has not paid the full amount due for the
+        specified period.
 
         Args:
         ----
@@ -450,8 +451,9 @@ class Manager:
         Returns:
         -------
         float
-            The difference between total deposits received and total deposits due.
-            Positive value means more deposits received than due, negative means shortfall.
+            Difference between total deposits received and total deposits due.
+            Positive value means more deposits received than due, negative means
+            shortfall.
 
         Example:
         -------
@@ -597,11 +599,11 @@ class Manager:
         )
 
     def check_transfers_tenant(self) -> bool:
-        """Check if all transfers are associated with valid tenants and their agreement dates.
+        """Check if all transfers are associated with valid tenants and agreement dates.
 
         This method verifies that:
         1. All transfers reference existing tenants.
-        2. The settlement year of each transfer falls within the tenant's agreement period.
+        2. Settlement year of each transfer falls within tenant's agreement period.
 
         Returns:
         -------
