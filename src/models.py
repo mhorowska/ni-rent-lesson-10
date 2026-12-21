@@ -8,7 +8,7 @@ from pydantic import BaseModel
 class Parameters(BaseModel):
     """Configuration parameters for the apartment management system.
 
-    Attributes
+    Attributes:
     ----------
     apartments_json_path : str
         Path to the JSON file containing apartment data.
@@ -27,6 +27,12 @@ class Parameters(BaseModel):
     max_refund_pln : float
         Maximum allowed refund amount in PLN.
 
+    Example:
+    -------
+    >>> params = Parameters()
+    >>> params.max_transfer_pln
+    4500.0
+
     """
 
     apartments_json_path: str = "data/apartments.json"
@@ -43,12 +49,18 @@ class Parameters(BaseModel):
 class Room(BaseModel):
     """A room model in the apartment.
 
-    Attributes
+    Attributes:
     ----------
     name : str
         The name or identifier of the room.
     area_m2 : float
         The area of the room in square meters.
+
+    Example:
+    -------
+    >>> room = Room(name="Bedroom", area_m2=15.5)
+    >>> room.name
+    'Bedroom'
 
     """
 
@@ -59,7 +71,7 @@ class Room(BaseModel):
 class Apartment(BaseModel):
     """An apartment model containing details about the apartment and its rooms.
 
-    Attributes
+    Attributes:
     ----------
     key : str
         Unique identifier for the apartment.
@@ -71,6 +83,19 @@ class Apartment(BaseModel):
         Total area of the apartment in square meters.
     rooms : Dict[str, Room]
         Dictionary of rooms in the apartment, keyed by room identifier.
+
+    Example:
+    -------
+    >>> room = Room(name="Bedroom", area_m2=15.5)
+    >>> apt = Apartment(
+    ...     key="apt_001",
+    ...     name="Sunny Apartment",
+    ...     location="Downtown",
+    ...     area_m2=50.0,
+    ...     rooms={"room1": room}
+    ... )
+    >>> apt.key
+    'apt_001'
 
     """
 
@@ -94,6 +119,12 @@ class Apartment(BaseModel):
         Dict[str, Apartment]
             Dictionary of apartment instances keyed by apartment key.
 
+        Example:
+        -------
+        >>> apartments = Apartment.from_json_file("data/apartments.json")
+        >>> len(apartments) > 0
+        True
+
         """
         data = None
         with open(file_path, encoding="utf-8") as file:
@@ -105,7 +136,7 @@ class Apartment(BaseModel):
 class Tenant(BaseModel):
     """A tenant model in the apartment management system.
 
-    Attributes
+    Attributes:
     ----------
     name : str
         Full name of the tenant.
@@ -121,6 +152,20 @@ class Tenant(BaseModel):
         Start date of the rental agreement (format: YYYY-MM-DD).
     date_agreement_to : str
         End date of the rental agreement (format: YYYY-MM-DD).
+
+    Example:
+    -------
+    >>> tenant = Tenant(
+    ...     name="John Doe",
+    ...     apartment="apt_001",
+    ...     room="room1",
+    ...     rent_pln=1500.0,
+    ...     deposit_pln=3000.0,
+    ...     date_agreement_from="2023-01-01",
+    ...     date_agreement_to="2023-12-31"
+    ... )
+    >>> tenant.name
+    'John Doe'
 
     """
 
@@ -146,6 +191,12 @@ class Tenant(BaseModel):
         Dict[str, Tenant]
             Dictionary of tenant instances keyed by tenant identifier.
 
+        Example:
+        -------
+        >>> tenants = Tenant.from_json_file("data/tenants.json")
+        >>> len(tenants) > 0
+        True
+
         """
         data = None
         with open(file_path, encoding="utf-8") as file:
@@ -157,12 +208,21 @@ class Tenant(BaseModel):
 class TenantBlacklistEntry(BaseModel):
     """A blacklist entry for a tenant in the apartment management system.
 
-    Attributes
+    Attributes:
     ----------
     tenant : str
         Name of the blacklisted tenant.
     reason : str
         Reason for blacklisting the tenant.
+
+    Example:
+    -------
+    >>> entry = TenantBlacklistEntry(
+    ...     tenant="John Doe",
+    ...     reason="Unpaid rent for 3 months"
+    ... )
+    >>> entry.tenant
+    'John Doe'
 
     """
 
@@ -183,6 +243,12 @@ class TenantBlacklistEntry(BaseModel):
         List[TenantBlacklistEntry]
             List of blacklist entry instances.
 
+        Example:
+        -------
+        >>> entries = TenantBlacklistEntry.from_json_file("data/tenants_blacklist.json")
+        >>> isinstance(entries, list)
+        True
+
         """
         data = None
         with open(file_path, encoding="utf-8") as file:
@@ -194,7 +260,7 @@ class TenantBlacklistEntry(BaseModel):
 class Transfer(BaseModel):
     """A transfer model representing a financial transaction in the apartment management system.
 
-    Attributes
+    Attributes:
     ----------
     amount_pln : float
         Amount of the transfer in PLN (positive for income, negative for refunds).
@@ -208,6 +274,19 @@ class Transfer(BaseModel):
         Identifier of the tenant making or receiving the transfer.
     type : str | None
         Type of transfer (e.g., 'deposit', 'rent', 'refund').
+
+    Example:
+    -------
+    >>> transfer = Transfer(
+    ...     amount_pln=1500.0,
+    ...     date="2023-01-15",
+    ...     settlement_year=2023,
+    ...     settlement_month=1,
+    ...     tenant="tenant_001",
+    ...     type="rent"
+    ... )
+    >>> transfer.amount_pln
+    1500.0
 
     """
 
@@ -232,6 +311,12 @@ class Transfer(BaseModel):
         List[Transfer]
             List of transfer instances.
 
+        Example:
+        -------
+        >>> transfers = Transfer.from_json_file("data/transfers.json")
+        >>> len(transfers) > 0
+        True
+
         """
         data = None
         with open(file_path, encoding="utf-8") as file:
@@ -243,7 +328,7 @@ class Transfer(BaseModel):
 class Bill(BaseModel):
     """A bill model representing a financial obligation in the apartment management system.
 
-    Attributes
+    Attributes:
     ----------
     amount_pln : float
         Amount of the bill in PLN.
@@ -257,6 +342,19 @@ class Bill(BaseModel):
         Month for which this bill is settled (1-12).
     type : str
         Type of bill (e.g., 'utilities', 'maintenance', 'rent').
+
+    Example:
+    -------
+    >>> bill = Bill(
+    ...     amount_pln=500.0,
+    ...     date_due="2023-02-01",
+    ...     apartment="apt_001",
+    ...     settlement_year=2023,
+    ...     settlement_month=1,
+    ...     type="utilities"
+    ... )
+    >>> bill.type
+    'utilities'
 
     """
 
@@ -281,6 +379,12 @@ class Bill(BaseModel):
         List[Bill]
             List of bill instances.
 
+        Example:
+        -------
+        >>> bills = Bill.from_json_file("data/bills.json")
+        >>> len(bills) > 0
+        True
+
         """
         data = None
         with open(file_path, encoding="utf-8") as file:
@@ -293,7 +397,7 @@ class ApartmentSettlement(BaseModel):
     """An apartment settlement model representing the financial summary for an apartment
     in a given month and year.
 
-    Attributes
+    Attributes:
     ----------
     key : str
         Unique identifier for the settlement (format: apartment-year-month).
@@ -310,6 +414,20 @@ class ApartmentSettlement(BaseModel):
     balance_pln : float
         Balance (total_transfers_pln - total_due_pln).
 
+    Example:
+    -------
+    >>> settlement = ApartmentSettlement(
+    ...     key="apt_001-2023-1",
+    ...     apartment="apt_001",
+    ...     month=1,
+    ...     year=2023,
+    ...     total_due_pln=1500.0,
+    ...     total_transfers_pln=1500.0,
+    ...     balance_pln=0.0
+    ... )
+    >>> settlement.balance_pln
+    0.0
+
     """
 
     key: str
@@ -325,7 +443,7 @@ class TenantSettlement(BaseModel):
     """A tenant settlement model representing the financial summary for a tenant
     in a given month and year.
 
-    Attributes
+    Attributes:
     ----------
     tenant : str
         Name of the tenant for this settlement.
@@ -342,6 +460,20 @@ class TenantSettlement(BaseModel):
     balance_pln : float
         Balance (total_transfers_pln - total_due_pln).
 
+    Example:
+    -------
+    >>> settlement = TenantSettlement(
+    ...     tenant="John Doe",
+    ...     apartment_settlement="apt_001-2023-1",
+    ...     month=1,
+    ...     year=2023,
+    ...     total_due_pln=750.0,
+    ...     total_transfers_pln=750.0,
+    ...     balance_pln=0.0
+    ... )
+    >>> settlement.tenant
+    'John Doe'
+
     """
 
     tenant: str
@@ -356,7 +488,7 @@ class TenantSettlement(BaseModel):
 class ApartmentEvent(BaseModel):
     """An apartment event model representing an event or issue related to an apartment.
 
-    Attributes
+    Attributes:
     ----------
     date : str
         Date when the event occurred (format: YYYY-MM-DD).
@@ -370,6 +502,19 @@ class ApartmentEvent(BaseModel):
         Detailed description of the event or issue.
     solved : bool
         Whether the event has been resolved.
+
+    Example:
+    -------
+    >>> event = ApartmentEvent(
+    ...     date="2023-01-15",
+    ...     apartment="apt_001",
+    ...     amount_pln=200.0,
+    ...     tenant="John Doe",
+    ...     description="Broken window repair",
+    ...     solved=False
+    ... )
+    >>> event.solved
+    False
 
     """
 
@@ -393,6 +538,12 @@ class ApartmentEvent(BaseModel):
         -------
         List[ApartmentEvent]
             List of apartment event instances.
+
+        Example:
+        -------
+        >>> events = ApartmentEvent.from_json_file("data/apartment_events.json")
+        >>> isinstance(events, list)
+        True
 
         """
         data = None
